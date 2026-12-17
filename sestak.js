@@ -33,8 +33,8 @@ function deliveryModal(){
  s.onchange=()=>{city=s.value;write('city',city);cityLabel();update()};update();show('Rozvozné dni',box)
 }
 const nav=el('div','st-nav',btn('menu',icon('menu')+'Sortiment'+icon('chevron-down'))+btn('quick',icon('zap')+'Rýchla objednávka')+btn('favorites',icon('heart')+'Obľúbené')+'<a href="/kontakty/">Kontakt</a>'+btn('delivery',icon('truck'),'Rozvozné dni')+'<div class="st-switch">'+btn('net','Bez DPH')+btn('gross','S DPH')+'</div>');
-one('#header').append(nav);
-const search=one('#formSearchForm input[type=search]');if(search)search.placeholder='Hľadať podľa názvu alebo kódu…';
+one('#header').after(nav);
+const search=one('#formSearchForm input[type=search]');if(search)search.placeholder='Názov alebo kód produktu…';
 const actionButton=one('#formSearchForm button[type=submit]');if(actionButton){actionButton.innerHTML=icon('search');actionButton.setAttribute('aria-label','Hľadať')}
 function sync(){
  body.classList.toggle('st-gross',gross);body.classList.toggle('st-list',rows);

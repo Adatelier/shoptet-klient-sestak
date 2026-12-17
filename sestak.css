@@ -166,3 +166,54 @@
 .st-contacts{grid-template-columns:1fr}.st-ready .st-modal{padding:16px}
 }
 @media(max-width:395px){.st-ready .st-nav>button svg,.st-hero svg{display:none}.st-ready .st-nav>button{font-size:12px}.st-ready .st-hero h1{font-size:20px}}
+/* Override the original split price/cart layout, also after AJAX reloads. */
+.st-ready .products-block .st-card :is(.p-bottom>div,.pr-action,.p-in,.p-bottom){flex-wrap:nowrap!important}
+.st-ready .products-block .st-card .p-bottom>div>:is(.prices,.p-tools),.st-ready .products-block .st-card .pr-action{flex:0 0 auto!important}
+.st-ready .products-block .st-card .st-qty{min-height:42px;flex-shrink:0}
+.st-ready:not(.st-gross) :is(.st-card .prices,.p-final-price-wrapper):has(.price-additional) .price-additional{order:-1;color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.03em}
+.st-ready .category-top .products-top-wrapper{display:none}
+.st-ready #categories .categories .topic a{background:#fff!important;color:var(--ink)!important;font-size:15px;line-height:1.35;padding:12px 8px 12px 26px;border-radius:9px;font-weight:600}
+.st-ready #categories .categories .topic.active a,.st-ready #categories .categories .topic a:hover{background:#fff0f2!important;color:var(--st)!important}
+.st-ready #categories .categories .topic{background:white!important}
+.st-ready .sidebar,.st-ready .sidebar-inner,.st-ready .sidebar-inner:before{background:white}
+.st-ready #header .cart-count,.st-ready .st-card .btn{transition:none}
+.st-ready .st-nav{border-bottom:1px solid var(--line)}
+.st-ready #header{border:0}
+.st-ready .st-card .p-tools .btn:before{display:none}
+.st-ready .st-card .p-tools .btn span{font-size:15px}
+.st-ready .st-card .p-tools .btn{gap:6px}
+.st-ready .st-card .p-tools .btn-cart:after{content:'';display:block;width:19px;height:19px;order:-1;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M1 3h3l3 13h12l3-10H5M8 20h2m7 0h2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.st-ready.st-list .products-block .st-card .p-bottom>div>.p-tools{flex:1 1 0!important;min-width:0}
+.st-ready.st-list .products-block .st-card .p-bottom>div>.p-tools .pr-action{flex-flow:column nowrap!important}
+.st-ready.st-list .products-block .st-card .p-bottom>div>.p-tools .st-qty{width:100%}
+.st-ready.st-list .products-block .st-card .p-bottom{width:315px}
+@media(min-width:992px){
+.st-ready #header .header-top .navigation-buttons{min-width:0;flex:0 0 auto!important;width:auto!important}
+.st-ready #header .header-top .search{flex:1 1 auto!important;max-width:none!important}
+.st-ready #formSearchForm button[type=submit]{position:absolute}
+.st-ready #formSearchForm input[type=search]{width:100%;flex:1}
+.st-ready .sidebar .box-categories{margin-bottom:20px}
+.st-ready #categories{margin:0;padding:0}
+.st-ready .content-wrapper-in #content.narrow{padding-left:12px}
+}
+@media(min-width:1241px){
+.st-ready.st-list .products-block .st-card .p-bottom{width:452px}
+.st-ready.st-list .products-block .st-card .p-bottom>div>.p-tools .pr-action{flex-flow:row nowrap!important}
+.st-ready.st-list .products-block .st-card .p-bottom>div>.p-tools .st-qty{width:136px}
+}
+@media(max-width:767px){
+.st-ready.st-list .products-block .st-card .p-bottom{width:100%}
+.st-ready .st-nav{display:grid;grid-template-columns:repeat(3,auto);gap:4px 7px;justify-content:space-between}
+.st-ready .st-nav .st-switch{justify-self:end}
+.st-ready .st-nav>[data-st=quick]{white-space:nowrap}
+.st-ready .st-nav>[data-st=delivery]{justify-self:center}
+.st-ready .st-nav>[data-st=menu]{justify-content:center}
+.st-ready:not(.st-gross) .st-card .prices:has(.price-additional) .price-additional{font-size:18px}
+.st-ready .st-card .p-tools .btn span{font-size:14px}
+}
+@media(max-width:480px){
+.st-ready .st-nav{grid-template-columns:auto 1fr auto}
+.st-ready .st-nav>button svg{display:none}
+.st-ready .st-nav .st-switch button{padding:0 6px;font-size:12px}
+.st-ready .st-nav>[data-st=quick]{white-space:normal}
+}
