@@ -112,6 +112,19 @@ if(checkout){
  }
 }
 one('#header').after(nav);
+const signIn=one('a[data-testid="signin"]'),signUp=one('a[data-testid="signup"]');
+const profile=one('a[data-testid="customerCenter"],a.top-nav-button-account,a[href="/klient/"]');
+if(signIn||profile||one('button[data-testid="signin"]')){
+ const account=el('div','st-account','<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>');
+ const link=(href,label)=>{const a=document.createElement('a');a.href=href;a.rel='nofollow';a.textContent=label;account.append(a)};
+ if(signIn||one('button[data-testid="signin"]')){
+  link(signIn?.href||'/login/','Prihlásenie');
+  if(signUp)link(signUp.href,'Registrácia')
+ }else link(profile.href,'Môj účet');
+ const desktop=matchMedia('(min-width:992px)');
+ const place=()=>desktop.matches&&delivery.isConnected?delivery.after(account):nav.before(account);
+ place();desktop.addEventListener('change',place)
+}
 const search=one('#formSearchForm input[type=search]');if(search)search.placeholder='Názov alebo kód produktu…';
 const actionButton=one('#formSearchForm button[type=submit]');if(actionButton){actionButton.innerHTML=icon('search');actionButton.setAttribute('aria-label','Hľadať')}
 function signalDetail(){document.dispatchEvent(new Event('st:detail'))}

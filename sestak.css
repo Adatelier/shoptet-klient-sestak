@@ -515,3 +515,21 @@ body.type-detail .p-image .p-main-image img[src*="/2255_khm1q67mneeg2iie92l9.png
 body.type-detail .std-more .st-card .image:has(img[src*="/2255_khm1q67mneeg2iie92l9.png"]){overflow:hidden}
 body.type-detail .std-more .st-card .image img[src*="/2255_khm1q67mneeg2iie92l9.png"]{transform:scale(3.6)}
 @media(max-width:365px){body.type-detail .std-choices{width:100%;justify-content:space-between}body.type-detail .std-total{gap:4px}body.type-detail .std-cart-icon{display:none}}
+
+/* Customer links and native Shoptet quantity */
+.st-ready .st-account{display:flex;align-items:center;justify-content:center;gap:14px;min-height:40px}
+.st-ready .st-account svg{color:var(--st)}
+.st-ready .st-account a{font:700 14px/1.4 'DM Sans',Arial,sans-serif;color:var(--ink);text-decoration:none;padding:8px 0}
+.st-ready .st-account a+a{color:#535965;font-weight:500}
+.st-ready .st-account a:is(:hover,:focus-visible){color:var(--st);text-decoration:underline}
+.st-ready #header .cart-count i[data-testid=headerCartCount]{display:inline-flex!important;align-items:center;justify-content:center;min-width:24px;width:auto!important;height:24px!important;padding:0 6px!important;background:#fff!important;color:#191c22!important;border-radius:20px;border:1px solid var(--st);font:800 14px/1 'DM Sans',Arial,sans-serif!important}
+@media(min-width:992px){
+.st-ready #header .header-top{gap:clamp(16px,2vw,34px)}
+.st-ready #header .st-delivery{flex:0 0 auto;width:auto;max-width:23%}
+.st-ready #header .st-delivery button{max-width:100%}
+.st-ready #header .st-delivery span{overflow:hidden;text-overflow:ellipsis}
+.st-ready #header .st-account{display:grid;grid-template-columns:23px auto;gap:0 9px;flex:none}
+.st-ready #header .st-account svg{grid-row:1/3;align-self:center}
+.st-ready #header .st-account a{padding:1px 0}
+.st-ready #header .cart-count i[data-testid=headerCartCount]{position:static!important;transform:none!important;margin:0!important;flex:none;border:0}
+}
