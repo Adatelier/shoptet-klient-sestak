@@ -203,7 +203,7 @@ function setupDetail(){
  const name=title.replace(/\s+/g,' ');
  const weight=name.match(/(\d+(?:[.,]\d+)?)\s*(kg|ml|g|l)\.?$/i);
  let pack=null;
- if(weight&&!variation&&!/(?:\d\s*[x×*]|\d\s*(?:kg|ml|g|l)\b|\d\s*\/|\d\s*[-–])\s*$/i.test(name.slice(0,weight.index))&&!/\d\s*[x×*]\s*\d|\d\s*(?:kg|ml|g|l)\b.*\d\s*(?:kg|ml|g|l)\b/i.test(name)){
+ if(weight&&!variation&&!/\d\s*[x×*\/–-]\s*\d/i.test(name)&&!/(?:\d\s*[x×*]|\d\s*(?:kg|ml|g|l)\b|\d\s*\/|\d\s*[-–])\s*$/i.test(name.slice(0,weight.index))&&!/\d\s*[x×*]\s*\d|\d\s*(?:kg|ml|g|l)\b.*\d\s*(?:kg|ml|g|l)\b/i.test(name)){
   const size=Number(weight[1].replace(',','.')),unit=weight[2].toLowerCase();
   if(size>0)pack={size,unit,base:unit.includes('g')?'kg':'l',factor:['g','ml'].includes(unit)?1000:1}
  }
@@ -217,7 +217,7 @@ function setupDetail(){
  const codeNode=one('.p-code',head);
  if(codeNode){
  const copy=el('button','std-copy',icon('copy'));copy.type='button';copy.title='Kopírovať kód';copy.setAttribute('aria-label',copy.title);
- copy.onclick=async()=>{const id=clean(one('span:not(.p-code-label):not(.no-display)',codeNode));if(!id)return;
+ copy.onclick=async()=>{const id=clean(all('span:not(.p-code-label)',codeNode).find(s=>s.getClientRects().length));if(!id)return;
  try{await navigator.clipboard.writeText(id);copy.innerHTML=icon('check');setTimeout(()=>copy.innerHTML=icon('copy'),1700)}
  catch{const range=document.createRange();range.selectNodeContents(one('span:not(.p-code-label)',codeNode));getSelection().removeAllRanges();getSelection().addRange(range)}};
  codeNode.append(copy)
@@ -272,7 +272,7 @@ function setupDetail(){
  summary.title='Orientačný súčet z uvedenej ceny za kus. Konečnú sumu určí košík.'
  }
  update();document.addEventListener('st:detail',update);
- document.addEventListener('ShoptetCartUpdated',()=>setTimeout(update,150));
+ for(const event of ['ShoptetCartUpdated','ShoptetCartAddCartItem','ShoptetCartChanged'])document.addEventListener(event,()=>setTimeout(update,150));
  detail.classList.add('std-live');
  const category=all('.breadcrumbs a').at(-1);
  if(!category||category.origin!==location.origin||category.pathname==='/'||category.pathname===location.pathname||one('.products-block',detail))return;

@@ -509,3 +509,9 @@ body.type-detail .benefitBanner{grid-template-columns:1fr}
 body.type-detail .benefitBanner__picture{display:block}
 .std-more .st-head{flex-wrap:wrap}
 }
+/* This supplier image contains a wide, centered white mat. Leave the linked original untouched. */
+body.type-detail .p-main-image:has(img[src*="/2255_khm1q67mneeg2iie92l9.png"]){overflow:hidden}
+body.type-detail .p-image .p-main-image img[src*="/2255_khm1q67mneeg2iie92l9.png"]{transform:scale(4);transform-origin:center}
+body.type-detail .std-more .st-card .image:has(img[src*="/2255_khm1q67mneeg2iie92l9.png"]){overflow:hidden}
+body.type-detail .std-more .st-card .image img[src*="/2255_khm1q67mneeg2iie92l9.png"]{transform:scale(3.6)}
+@media(max-width:365px){body.type-detail .std-choices{width:100%;justify-content:space-between}body.type-detail .std-total{gap:4px}body.type-detail .std-cart-icon{display:none}}
