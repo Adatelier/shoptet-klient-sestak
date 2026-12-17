@@ -114,7 +114,7 @@ if(checkout){
 one('#header').after(nav);
 const signature=one('#footer #signature');
 if(signature&&!one('.st-credit',signature)){
- signature.append(el('span','st-credit','Dizajn a vývoj <a href="https://adatelier.sk/" target="_blank" rel="noopener">Adatelier</a>'))
+ signature.append(el('span','st-credit','Dizajn a vývoj <a href="https://adatelier.sk/" target="_blank" rel="noopener"><img alt="Adatelier" width="94" height="17" src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Csvg%20id%3D%22Layer_1%22%20data-name%3D%22Layer%201%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20567.38%2099.67%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cstyle%3E%0A%20%20%20%20%20%20.cls-1%20%7B%0A%20%20%20%20%20%20%20%20fill%3A%20%23231f20%3B%0A%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20.cls-2%20%7B%0A%20%20%20%20%20%20%20%20isolation%3A%20isolate%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%3C%2Fstyle%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20class%3D%22cls-2%22%3E%0A%20%20%20%20%3Cg%20class%3D%22cls-2%22%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M35.96%2C26.39h.34c7.29%2C0%2C14.13%2C2.19%2C20.51%2C6.56%2C1.28.87%2C2.69%2C2.03%2C4.24%2C3.49%2C1.59%2C1.6%2C2.69%2C2.8%2C3.28%2C3.62%2C1.28%2C1.64%2C2.28%2C3.08%2C3.01%2C4.31%2C3.33%2C5.88%2C4.99%2C12.06%2C4.99%2C18.53v35h-8.61v-35.34c0-4.65-1.28-9.25-3.83-13.81-3.33-5.51-8.04-9.48-14.15-11.9-3.1-1.14-6.29-1.71-9.57-1.71-6.93%2C0-13.1%2C2.42-18.53%2C7.25-1.69%2C1.64-2.83%2C2.89-3.42%2C3.76-3.74%2C5.1-5.61%2C10.73-5.61%2C16.88%2C0%2C6.79%2C2.28%2C12.92%2C6.84%2C18.39%2C1.78%2C1.87%2C2.83%2C2.89%2C3.14%2C3.08%2C5.2%2C4.28%2C11.05%2C6.43%2C17.57%2C6.43h.07c6.2%2C0%2C11.87-2.01%2C17.02-6.02.73-.5%2C1.89-1.6%2C3.49-3.28%2C1.69-2.05%2C2.85-3.71%2C3.49-4.99h.07v13.67c-3.24%2C2.92-6.81%2C5.17-10.73%2C6.77-4.33%2C1.73-8.75%2C2.6-13.26%2C2.6h-.34c-6.65%2C0-13.01-1.87-19.07-5.61-1.46-.91-3.12-2.19-4.99-3.83-1.69-1.64-2.8-2.83-3.35-3.55-1.19-1.46-2.14-2.76-2.87-3.9-3.78-6.15-5.67-12.69-5.67-19.62v-.34c0-6.97%2C1.96-13.58%2C5.88-19.82.96-1.5%2C2.16-3.08%2C3.62-4.72%2C1.41-1.5%2C2.55-2.62%2C3.42-3.35%2C1.91-1.55%2C3.53-2.69%2C4.85-3.42%2C5.74-3.42%2C11.8-5.13%2C18.18-5.13Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M150.6%2C0h8.61s.07.02.07.07v63.16c0%2C6.97-1.98%2C13.58-5.95%2C19.82-.91%2C1.41-2.07%2C2.92-3.49%2C4.51-1.78%2C1.87-3.03%2C3.08-3.76%2C3.62-1.87%2C1.5-3.71%2C2.78-5.54%2C3.83-5.7%2C3.1-11.6%2C4.65-17.71%2C4.65h-.34c-7.11%2C0-13.79-2.01-20.03-6.02-1.64-1.05-3.33-2.42-5.06-4.1-1.73-1.64-2.83-2.83-3.28-3.55-1.46-1.78-2.71-3.65-3.76-5.61-2.92-5.47-4.38-11.21-4.38-17.23v-.27c0-7.38%2C2.19-14.31%2C6.56-20.78.87-1.28%2C2.07-2.76%2C3.62-4.44%2C2.05-2%2C3.6-3.35%2C4.65-4.03%2C1.37-1.05%2C2.78-1.96%2C4.24-2.73%2C5.51-3.01%2C11.32-4.51%2C17.43-4.51h.27c7.47%2C0%2C14.45%2C2.23%2C20.92%2C6.7%2C1.09.78%2C2.21%2C1.66%2C3.35%2C2.67v13.74h-.07c-.73-1.5-2.1-3.37-4.1-5.61-1.73-1.78-3.03-2.94-3.9-3.49-4.97-3.51-10.41-5.26-16.34-5.26h-.07c-6.75%2C0-12.85%2C2.3-18.32%2C6.9-1.87%2C1.78-2.89%2C2.85-3.08%2C3.21-4.28%2C5.29-6.43%2C11.21-6.43%2C17.77s2.3%2C12.96%2C6.9%2C18.39c1.78%2C1.87%2C2.85%2C2.89%2C3.21%2C3.08%2C5.24%2C4.28%2C11.17%2C6.43%2C17.77%2C6.43%2C6.11%2C0%2C11.71-1.87%2C16.82-5.61.87-.64%2C2.12-1.78%2C3.76-3.42%2C1.05-1.23%2C1.57-1.87%2C1.57-1.91%2C1.32-1.78%2C2.26-3.28%2C2.8-4.51%2C1.96-4.01%2C2.94-8%2C2.94-11.96V.07s.02-.07.07-.07Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M208.91%2C26.39h.34c7.29%2C0%2C14.13%2C2.19%2C20.51%2C6.56%2C1.28.87%2C2.69%2C2.03%2C4.24%2C3.49%2C1.59%2C1.6%2C2.69%2C2.8%2C3.28%2C3.62%2C1.28%2C1.64%2C2.28%2C3.08%2C3.01%2C4.31%2C3.33%2C5.88%2C4.99%2C12.06%2C4.99%2C18.53v35h-8.61v-35.34c0-4.65-1.28-9.25-3.83-13.81-3.33-5.51-8.04-9.48-14.15-11.9-3.1-1.14-6.29-1.71-9.57-1.71-6.93%2C0-13.1%2C2.42-18.53%2C7.25-1.69%2C1.64-2.83%2C2.89-3.42%2C3.76-3.74%2C5.1-5.61%2C10.73-5.61%2C16.88%2C0%2C6.79%2C2.28%2C12.92%2C6.84%2C18.39%2C1.78%2C1.87%2C2.83%2C2.89%2C3.14%2C3.08%2C5.2%2C4.28%2C11.05%2C6.43%2C17.57%2C6.43h.07c6.2%2C0%2C11.87-2.01%2C17.02-6.02.73-.5%2C1.89-1.6%2C3.49-3.28%2C1.69-2.05%2C2.85-3.71%2C3.49-4.99h.07v13.67c-3.24%2C2.92-6.81%2C5.17-10.73%2C6.77-4.33%2C1.73-8.75%2C2.6-13.26%2C2.6h-.34c-6.65%2C0-13.01-1.87-19.07-5.61-1.46-.91-3.12-2.19-4.99-3.83-1.69-1.64-2.8-2.83-3.35-3.55-1.19-1.46-2.14-2.76-2.87-3.9-3.78-6.15-5.67-12.69-5.67-19.62v-.34c0-6.97%2C1.96-13.58%2C5.88-19.82.96-1.5%2C2.16-3.08%2C3.62-4.72%2C1.41-1.5%2C2.55-2.62%2C3.42-3.35%2C1.91-1.55%2C3.53-2.69%2C4.85-3.42%2C5.74-3.42%2C11.8-5.13%2C18.18-5.13Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M267.76%2C0h8.68v27.82h13.12s.07.02.07.07v8.68s-.02.07-.07.07h-13.12v45.32c0%2C3.37%2C1.5%2C5.99%2C4.51%2C7.86%2C1.41.68%2C2.57%2C1.03%2C3.49%2C1.03%2C0%2C.04.52.07%2C1.57.07h7.93s.07.02.07.07v8.61s-.02.07-.07.07h-8.82c-4.01%2C0-7.7-1.35-11.07-4.03-4.24-3.69-6.36-8.23-6.36-13.6v-45.46h-8.68s-.07-.02-.07-.07v-8.61s.02-.07.07-.07h8.68V.07s.02-.07.07-.07Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M344.19%2C26.39h.27c6.88%2C0%2C13.35%2C1.87%2C19.41%2C5.61%2C6.88%2C4.42%2C11.83%2C10.55%2C14.83%2C18.39%2C1.5%2C4.15%2C2.26%2C8.32%2C2.26%2C12.51v.34c0%2C1.5-.09%2C2.89-.27%2C4.17h-60.43s-.07-.02-.07-.07v-8.61l.07-.07h51.61c-.27-1.55-.59-2.92-.96-4.1-.82-2.28-1.69-4.17-2.6-5.67-3.37-5.65-8.18-9.66-14.42-12.03-3.14-1.14-6.36-1.71-9.64-1.71-6.11%2C0-11.71%2C1.89-16.82%2C5.67-.78.55-1.94%2C1.62-3.49%2C3.21-1.23%2C1.32-2.21%2C2.53-2.94%2C3.62-3.1%2C4.83-4.65%2C9.96-4.65%2C15.38%2C0%2C5.88%2C1.78%2C11.35%2C5.33%2C16.41.73%2C1%2C1.78%2C2.21%2C3.14%2C3.62.14.09.59.5%2C1.37%2C1.23%2C5.38%2C4.42%2C11.39%2C6.63%2C18.05%2C6.63h.14c5.33%2C0%2C10.34-1.48%2C15.04-4.44%2C1.09-.68%2C2.32-1.64%2C3.69-2.87.09%2C0%2C.8-.71%2C2.12-2.12%2C1.55-1.87%2C2.67-3.44%2C3.35-4.72l.21-.41h.07c.14.04%2C2.64%2C1.39%2C7.52%2C4.03.04.04.09.07.14.07%2C0%2C.18-.71%2C1.32-2.12%2C3.42-.82%2C1.28-2.21%2C2.96-4.17%2C5.06-2.01%2C1.87-3.67%2C3.26-4.99%2C4.17-6.43%2C4.38-13.35%2C6.56-20.78%2C6.56h-.34c-6.75%2C0-13.12-1.85-19.14-5.54-6.93-4.33-11.92-10.41-14.97-18.25-1.55-4.24-2.32-8.48-2.32-12.71v-.27c0-7.43%2C2.21-14.38%2C6.63-20.85.91-1.37%2C2.28-3.01%2C4.1-4.92%2C2-1.91%2C3.71-3.35%2C5.13-4.31%2C6.38-4.28%2C13.26-6.43%2C20.64-6.43Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M394.71%2C0h8.75s.07.02.07.07v97.89s-.02.07-.07.07h-8.75s-.07-.02-.07-.07V.07s.02-.07.07-.07Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M424.51%2C0c2.32%2C0%2C4.28.98%2C5.88%2C2.94.96%2C1.32%2C1.44%2C2.76%2C1.44%2C4.31v.07c0%2C2.55-1.19%2C4.63-3.55%2C6.22-1.23.68-2.48%2C1.03-3.76%2C1.03-2.46%2C0-4.51-1.09-6.15-3.28-.78-1.28-1.16-2.6-1.16-3.96v-.07c0-2.46%2C1.09-4.49%2C3.28-6.08%2C1.28-.77%2C2.62-1.16%2C4.03-1.16ZM428.89%2C28.03v69.93s-.02.07-.07.07h-8.61s-.07-.02-.07-.07V28.03h8.75Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M482%2C26.39h.27c6.88%2C0%2C13.35%2C1.87%2C19.41%2C5.61%2C6.88%2C4.42%2C11.83%2C10.55%2C14.83%2C18.39%2C1.5%2C4.15%2C2.26%2C8.32%2C2.26%2C12.51v.34c0%2C1.5-.09%2C2.89-.27%2C4.17h-60.43s-.07-.02-.07-.07v-8.61l.07-.07h51.61c-.27-1.55-.59-2.92-.96-4.1-.82-2.28-1.69-4.17-2.6-5.67-3.37-5.65-8.18-9.66-14.42-12.03-3.14-1.14-6.36-1.71-9.64-1.71-6.11%2C0-11.71%2C1.89-16.82%2C5.67-.78.55-1.94%2C1.62-3.49%2C3.21-1.23%2C1.32-2.21%2C2.53-2.94%2C3.62-3.1%2C4.83-4.65%2C9.96-4.65%2C15.38%2C0%2C5.88%2C1.78%2C11.35%2C5.33%2C16.41.73%2C1%2C1.78%2C2.21%2C3.14%2C3.62.14.09.59.5%2C1.37%2C1.23%2C5.38%2C4.42%2C11.39%2C6.63%2C18.05%2C6.63h.14c5.33%2C0%2C10.34-1.48%2C15.04-4.44%2C1.09-.68%2C2.32-1.64%2C3.69-2.87.09%2C0%2C.8-.71%2C2.12-2.12%2C1.55-1.87%2C2.67-3.44%2C3.35-4.72l.21-.41h.07c.14.04%2C2.64%2C1.39%2C7.52%2C4.03.04.04.09.07.14.07%2C0%2C.18-.71%2C1.32-2.12%2C3.42-.82%2C1.28-2.21%2C2.96-4.17%2C5.06-2.01%2C1.87-3.67%2C3.26-4.99%2C4.17-6.43%2C4.38-13.35%2C6.56-20.78%2C6.56h-.34c-6.75%2C0-13.12-1.85-19.14-5.54-6.93-4.33-11.92-10.41-14.97-18.25-1.55-4.24-2.32-8.48-2.32-12.71v-.27c0-7.43%2C2.21-14.38%2C6.63-20.85.91-1.37%2C2.28-3.01%2C4.1-4.92%2C2-1.91%2C3.71-3.35%2C5.13-4.31%2C6.38-4.28%2C13.26-6.43%2C20.64-6.43Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20class%3D%22cls-1%22%20d%3D%22M558.43%2C26.39h8.89s.07.02.07.07v8.61s-.02.07-.07.07h-8.68c-4.19%2C0-7.98%2C1.39-11.35%2C4.17-1.41%2C1.37-2.23%2C2.23-2.46%2C2.6-1.14%2C1.55-1.89%2C2.87-2.26%2C3.97-.91%2C1.96-1.37%2C4.49-1.37%2C7.59v44.5s-.02.07-.07.07h-8.61s-.07-.02-.07-.07v-45.53c0-5.51%2C1.69-10.64%2C5.06-15.38.64-.91%2C1.78-2.19%2C3.42-3.83%2C2.73-2.42%2C5.56-4.15%2C8.48-5.2%2C2.96-1.09%2C5.97-1.64%2C9.02-1.64Z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E"></a>'))
 }
 // Keep the preview in sync when Shoptet replaces the cart or header.
 function syncPreview(){
@@ -152,6 +152,95 @@ if(signIn||profile||one('button[data-testid="signin"]')){
 }
 const search=one('#formSearchForm input[type=search]');if(search)search.placeholder='Názov alebo kód produktu…';
 const actionButton=one('#formSearchForm button[type=submit]');if(actionButton){actionButton.innerHTML=icon('search');actionButton.setAttribute('aria-label','Hľadať')}
+
+// Search is backed by the native Shoptet form and its current catalog.
+function setupStoreSearch(input){
+ const form=input.form,w=one('.search-whisperer',form);
+ if(!w)return;
+ const key='st-search-recent',terms=()=>{try{return JSON.parse(sessionStorage.getItem(key)||'[]').filter(x=>typeof x==='string')}catch{return []}};
+ const remember=()=>{const q=input.value.trim();if(q.length<2||q.length>90)return;try{sessionStorage.setItem(key,JSON.stringify([q,...terms().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,4)))}catch{}};
+ const button=(label,cls,fn)=>{const b=el('button',cls);b.type='button';b.textContent=label;b.onclick=fn;return b};
+ const go=q=>{input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));remember();form.requestSubmit()};
+ const clear=button('×','sts-clear',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();start()});
+ clear.setAttribute('aria-label','Vymazať hľadaný výraz');
+ const quick=el('div','sts-quick'),live=el('span','sr-only');
+ live.setAttribute('role','status');quick.hidden=true;form.append(clear,quick,live);
+ const examples=['Jogurt','Hranolky','Ryža','Olej'];
+ function chips(target,items){const group=el('div','sts-chips');items.forEach(q=>group.append(button(q,'sts-chip',()=>go(q))));target.append(group)}
+ function start(){
+  clear.hidden=!input.value;
+  quick.hidden=!!input.value.trim()||document.activeElement!==input;
+  if(quick.hidden)return;
+  w.classList.remove('active');quick.replaceChildren();
+  const recent=terms();
+  if(recent.length){
+   const head=el('div','sts-label','Posledné hľadania');
+   head.append(button('Vymazať','sts-forget',()=>{try{sessionStorage.removeItem(key)}catch{}input.focus();start()}));
+   quick.append(head);chips(quick,recent)
+  }
+  quick.append(el('div','sts-label','Skúste vyhľadať'));chips(quick,examples)
+ }
+ const close=()=>{quick.hidden=true;w.classList.remove('active');reset()};
+ function reset(){one('.sts-on',form)?.classList.remove('sts-on');input.removeAttribute('aria-activedescendant')}
+ function fit(){
+  const r=form.getBoundingClientRect(),v=window.visualViewport;
+  form.style.setProperty('--sts-room',Math.max(128,(v?.height||innerHeight)+(v?.offsetTop||0)-r.bottom-18)+'px');
+  form.style.setProperty('--sts-width',Math.min(560,innerWidth-r.left-12)+'px')
+ }
+ input.setAttribute('enterkeyhint','search');input.setAttribute('aria-autocomplete','list');
+ input.addEventListener('focus',()=>{fit();start()});input.addEventListener('click',start);
+ input.addEventListener('input',()=>{reset();start();w.classList.remove('active')});
+ form.addEventListener('submit',e=>{if(!input.value.trim()){e.preventDefault();input.focus();start()}else remember()});
+ form.addEventListener('click',e=>{if(e.target.closest('.search-whisperer a'))remember()});
+ document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))close()});
+ form.addEventListener('focusout',e=>{if(e.relatedTarget&&!form.contains(e.relatedTarget))close()});
+ window.visualViewport?.addEventListener('resize',fit);window.addEventListener('resize',fit);
+ input.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  const items=all('.search-whisperer.active a,.sts-quick:not([hidden]) .sts-chip',form).filter(a=>a.getClientRects().length);
+  const i=items.findIndex(a=>a.classList.contains('sts-on'));
+  if(e.key==='Escape'){close();return}
+  if(!items.length)return;
+  if(e.key==='Enter'&&i>=0){e.preventDefault();e.stopImmediatePropagation();items[i].click();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();reset();
+  const n=e.key==='ArrowDown'?(i+1)%items.length:i<=0?items.length-1:i-1;
+  const next=items[n];next.classList.add('sts-on');next.id||='sts-item-'+n;input.setAttribute('aria-activedescendant',next.id);next.scrollIntoView({block:'nearest'})
+ },true);
+ const update=()=>{
+  reset();fit();w.scrollTop=0;
+  const empty=one('.search-whisperer-empty',w),rows=all('.search-whisperer-products li',w);
+  if(empty){
+   empty.textContent='Nič sme nenašli. Skúste kratší názov alebo kód produktu.';
+   live.textContent=empty.textContent;return
+  }
+  if(!w.children.length)return;
+  if(rows.length&&!one('.whisperer-trigger',w)){
+   const tail=el('div','search-whisperer-documents text-center');
+   tail.append(button('Zobraziť výsledky','sts-all',()=>go(input.value.trim())));w.append(tail)
+  }
+  const q=input.value.trim();
+  if(q.length>1)for(const name of all('.p-name',w)){
+   const t=name.textContent.trim(),i=t.toLowerCase().indexOf(q.toLowerCase());
+   if(i<0)continue;
+   const mark=el('mark','');mark.textContent=t.slice(i,i+q.length);name.replaceChildren(t.slice(0,i),mark,t.slice(i+q.length))
+  }
+  live.textContent='Počet návrhov produktov: '+rows.length
+ };
+ const observer=new MutationObserver(()=>{observer.disconnect();try{update()}finally{observer.observe(w,{childList:true})}});
+ observer.observe(w,{childList:true});clear.hidden=!input.value;
+ if(!body.classList.contains('type-search'))return;
+ const heading=one('#content>h2'),found=one('#products-found');
+ if(!heading||!found)return;
+ const edit=()=>{if(!input.getClientRects().length)one('.responsive-tools [data-target="search"]')?.click();input.focus();input.select()};
+ const bar=el('div','sts-result-head');heading.before(bar);bar.append(heading,button('Upraviť hľadanie','sts-edit',edit));
+ if(!one('.products-block',found)&&one('.search-products-heading',found)){
+  found.classList.add('sts-empty');
+  found.append(el('p','','Skontrolujte kód produktu alebo skúste kratší názov bez gramáže.'),button('Hľadať znova','sts-retry',edit));chips(found,examples)
+ }
+}
+if(search)setupStoreSearch(search);
+
 function signalDetail(){document.dispatchEvent(new Event('st:detail'))}
 function sync(){
  signalDetail();
