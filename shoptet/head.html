@@ -1,0 +1,46 @@
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="CDN/sestak.js" as="script">
+<link rel="stylesheet" href="CDN/sestak.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+.st-pre.type-index:not(.st-ready) .before-carousel{height:290px;overflow:hidden;visibility:hidden}
+.st-pre:not(.st-ready) .category-top .products-top-wrapper{display:none}
+
+.st-pre:not(.st-ready) #header:after{content:"";display:block;height:51px;border-bottom:1px solid #e4e6e9}
+.st-pre:not(.st-ready) .products-block .pr-action:has(input[name=amount][type=hidden]):before{content:"";display:block;height:42px}
+.st-pre:not(.st-ready) #products.products-block{margin-top:84px!important}
+.st-pre:not(.st-ready) .products-block .p>.p-code{display:none}
+.st-pre:not(.st-ready) .products-block .p-in-in{padding-bottom:25px}
+@media(min-width:992px){
+.st-pre:not(.st-ready) #header .header-top .search{margin-right:220px}
+.st-pre:not(.st-ready) .sidebar:has(.box-categories){width:clamp(258px,24vw,300px);flex:0 0 clamp(258px,24vw,300px);padding:0 12px 0 0}
+.st-pre:not(.st-ready) .sidebar .sidebar-inner:has(.box-categories){padding:0;width:100%}
+.st-pre:not(.st-ready) .sidebar .box-categories{margin-top:18px}
+.st-pre:not(.st-ready) .sidebar .box-categories .pageElement__heading{display:none}
+.st-pre:not(.st-ready) .sidebar #categories .topic a{display:flex;align-items:center;min-height:51px;padding-left:40px;font-size:16px}
+.st-pre:not(.st-ready) .sidebar #categories .categories>ul{display:none}
+}
+@media(max-width:991px){.st-pre:not(.st-ready) #header:after{display:none}.st-pre:not(.st-ready) #header+.content-wrapper,.st-pre:not(.st-ready) #header+.breadcrumbs-wrapper{padding-top:53px}}
+</style>
+<script>
+(function(){
+ const root=document.documentElement;
+ const watch=new MutationObserver(start);
+ function start(){
+  const b=document.body;
+  if(!b)return;
+  watch.disconnect();
+  if(!b.matches('.template-11:not(.ordering-process)')||b.classList.contains('st-ready'))return;
+  b.classList.add('st-pre');
+  try{for(const [key,cls] of [['rows','st-list'],['gross','st-gross']])if(localStorage.getItem('st1-'+key)==='true')b.classList.add(cls)}catch(e){}
+  function reset(){
+   b.classList.remove('st-pre');
+   if(!b.classList.contains('st-ready'))b.classList.remove('st-list','st-gross');
+  }
+  document.addEventListener('DOMContentLoaded',reset,{once:true});
+  setTimeout(reset,3500);
+ }
+ watch.observe(root,{childList:true});start();
+})();
+</script>
