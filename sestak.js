@@ -21,9 +21,9 @@ const categories=[...byPath.values()];
 if(!categories.length)return;
 const desktop=matchMedia('(min-width:992px)');
 const subIcons={'kompoty':'apple','zeleninove':'carrot','ovocne':'baby','omacky':'flame','korenie':'leaf','bujony':'package','polievky':'soup','masove':'beef','kava':'coffee','voda':'droplets','dzusy':'citrus','caj':'cup-soda','sirupy':'glass-water','cukor':'candy','muka':'cake-slice','susene':'nut','cestoviny':'utensils','oleje':'amphora','cerealie':'wheat','ryza':'bean','dzemy':'grape','prilohy':'cooking-pot','mrazena':'snowflake','hotove':'hand-platter'};
-const fly=el('section','st-fly'),drop=el('div','st-drop');
-fly.id='st-fly';drop.id='st-drop';fly.hidden=drop.hidden=true;body.append(drop,fly);
-let active=null,closing,switching,trigger;
+const fly=el('section','st-fly');
+fly.id='st-fly';fly.hidden=true;body.append(fly);
+let active=null,closing,switching;
 const linkTo=(a,cls)=>{let l=el('a',cls);l.href=a.href;l.textContent=a.textContent.trim();return l};
 function submenu(a){
  const content=el('div','st-subcontent'),head=el('div','st-subhead'),title=linkTo(a,'st-subtitle'),more=linkTo(a,'st-suball');
@@ -42,8 +42,7 @@ function submenu(a){
 }
 function hold(){clearTimeout(closing);clearTimeout(switching)}
 function closeFly(){hold();active?.querySelector('button')?.setAttribute('aria-expanded','false');active?.classList.remove('st-open');active=null;fly.hidden=true}
-function closeAll(){closeFly();drop.hidden=true;trigger?.setAttribute('aria-expanded','false')}
-function leave(){hold();closing=setTimeout(closeAll,210)}
+function leave(){hold();closing=setTimeout(closeFly,210)}
 function positionFly(){
  if(!active)return;
  const r=active.getBoundingClientRect(),edge=active.parentNode.getBoundingClientRect().right;
@@ -53,7 +52,6 @@ function positionFly(){
 }
 function reveal(row,a){
  hold();if(active===row)return;closeFly();
- if(!drop.contains(row)){drop.hidden=true;trigger?.setAttribute('aria-expanded','false')}
  if(!one('button',row))return;
  active=row;row.classList.add('st-open');one('button',row).setAttribute('aria-expanded','true');
  fly.replaceChildren(submenu(a));fly.hidden=false;positionFly()
@@ -61,7 +59,7 @@ function reveal(row,a){
 function menu(){
  const box=el('div','st-links st-tree');
  categories.forEach(a=>{
- const row=el('div','st-entry'),l=linkTo(a,a.pathname===location.pathname?'st-active':'');
+ const row=el('div','st-entry'),l=linkTo(a,(a.pathname===location.pathname||all('.menu-level-2 a',a.parentElement).some(x=>x.pathname===location.pathname))?'st-active':'');
  l.prepend(el('i','',icon(menuIcons[a.pathname.split('/')[1]]||'package')));row.append(l);
  if(one('.menu-level-2 li',a.parentElement)){
  const arrow=el('button','st-expand',icon('chevron-right'));arrow.type='button';arrow.setAttribute('aria-label','Podkategórie – '+a.textContent.trim());arrow.setAttribute('aria-expanded','false');arrow.setAttribute('aria-controls',fly.id);
@@ -79,23 +77,15 @@ function menu(){
  box.onpointerleave=leave;return box
 }
 function initMega(){
- trigger=one('[data-st=menu]',nav);trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',drop.id);
- drop.append(menu());
  const side=one('.sidebar .box-categories');
  if(side){const tree=menu();const brand=one('a[href="/znacka/"]',side);if(brand)tree.append(linkTo(brand,''));tree.classList.add('st-side-tree');side.before(tree)}
- trigger.onpointerenter=e=>{if(desktop.matches&&e.pointerType!=='touch')openDrop()};
- trigger.onpointerleave=leave;drop.onpointerenter=fly.onpointerenter=hold;drop.onpointerleave=fly.onpointerleave=leave;
- [drop,fly].forEach(box=>box.onfocusin=hold);
- document.addEventListener('pointerdown',e=>{if(!e.target.closest('.st-tree,.st-fly,.st-drop,[data-st=menu]'))closeAll()});
- document.addEventListener('focusin',e=>{if(!e.target.closest('.st-tree,.st-fly,.st-drop,[data-st=menu]'))closeAll()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!fly.hidden||!drop.hidden)){const target=drop.hidden?active?.querySelector('a'):trigger;target?.focus({preventScroll:true});closeAll()}});
- window.addEventListener('resize',closeAll);
- window.addEventListener('scroll',()=>{if(!drop.hidden)closeAll();else positionFly()},{passive:true});
- drop.onscroll=positionFly;one('.st-aside')?.addEventListener('scroll',positionFly)
-}
-function openDrop(){
- closeFly();const rect=trigger.getBoundingClientRect();
- drop.style.left=rect.left+'px';drop.style.top=rect.bottom+'px';drop.style.maxHeight=Math.max(120,innerHeight-rect.bottom-12)+'px';drop.hidden=false;trigger.setAttribute('aria-expanded','true')
+ fly.onpointerenter=fly.onfocusin=hold;fly.onpointerleave=leave;
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.st-tree,.st-fly,[data-st=menu]'))closeFly()});
+ document.addEventListener('focusin',e=>{if(!e.target.closest('.st-tree,.st-fly,[data-st=menu]'))closeFly()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fly.hidden){active?.querySelector('a')?.focus({preventScroll:true});closeFly()}});
+ window.addEventListener('resize',closeFly);
+ window.addEventListener('scroll',positionFly,{passive:true});
+ one('.st-aside')?.addEventListener('scroll',positionFly)
 }
 const btn=(action,label,title='')=>'<button type="button" data-st="'+action+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+label+'</button>';
 const dlg=el('dialog','st-modal');body.append(dlg);
@@ -111,17 +101,13 @@ function deliveryModal(){
  const update=()=>one('.st-days',box).textContent=city?city+' · '+dayList(city).join(', '):'';
  s.onchange=()=>{city=s.value;write('city',city);cityLabel();update()};update();show('Rozvozné dni',box)
 }
-const nav=el('div','st-nav',btn('menu',icon('menu')+'Sortiment'+icon('chevron-down'))+btn('quick',icon('zap')+'Rýchla objednávka')+btn('favorites',icon('heart')+'Obľúbené')+'<a href="/kontakty/">Kontakt</a>'+btn('delivery',icon('truck'),'Rozvozné dni')+'<div class="st-switch">'+btn('net','Bez DPH')+btn('gross','S DPH')+'</div>');
+const nav=el('div','st-nav',btn('favorites',icon('heart')+'Obľúbené')+'<a href="/kontakty/">Kontakt</a>'+btn('delivery',icon('truck'),'Rozvozné dni')+'<div class="st-switch">'+btn('net','Bez DPH')+btn('gross','S DPH')+'</div>');
 one('#header').after(nav);
 const search=one('#formSearchForm input[type=search]');if(search)search.placeholder='Názov alebo kód produktu…';
 const actionButton=one('#formSearchForm button[type=submit]');if(actionButton){actionButton.innerHTML=icon('search');actionButton.setAttribute('aria-label','Hľadať')}
 function sync(){
  body.classList.toggle('st-gross',gross);body.classList.toggle('st-list',rows);
  for(const [k,v] of Object.entries({gross,net:!gross,rows,grid:!rows}))all('[data-st="'+k+'"]').forEach(b=>b.setAttribute('aria-pressed',String(v)));
-}
-function quick(){
- const box=el('form','st-quick','<label>Názov alebo kód produktu<input required type="search" placeholder="Napríklad 8050" maxlength="120"></label><button class="st-primary">Vyhľadať produkt</button><p>V zozname produktov zadajte počet kusov a kliknite na Do košíka.</p>');
- box.onsubmit=e=>{e.preventDefault();const q=one('input',box).value.trim();if(q)location.assign('/vyhladavanie/?string='+encodeURIComponent(q))};show('Rýchla objednávka',box)
 }
 function favorites(){
  const box=el('div','st-favs');
@@ -156,11 +142,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-st]');if(!b)return;
  const key=b.dataset.st;
  switch(key){
- case 'menu':
- if(desktop.matches&&b===trigger){openDrop();if(e.detail===0)one('a',drop)?.focus({preventScroll:true})}
- else{closeAll();show('Sortiment',menu())}break;
+ case 'menu':closeFly();show('Sortiment',menu());break;
  case 'delivery':deliveryModal();break;
- case 'quick':quick();break;
  case 'close':dlg.close();break;
  case 'favorites':favorites();break;
  case 'net':case 'gross':gross=key==='gross';write('gross',gross);sync();break;
