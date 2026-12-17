@@ -112,6 +112,27 @@ if(checkout){
  }
 }
 one('#header').after(nav);
+// Keep the preview in sync when Shoptet replaces the cart or header.
+function syncPreview(){
+ const panel=one('#cart-widget'),price=one('[data-testid="headerCartPrice"]',header)?.textContent.trim();
+ if(!panel)return;
+ const count=all('.cart-widget-product',panel).length;
+ panel.dataset.stHeading=String(count);
+ const box=one('.cart-widget-inner',panel),footer=one('.cart-widget-button',panel);
+ if(!box||!footer)return;
+ let title=one('.st-preview-title',box),total=one('.st-preview-total',footer);
+ if(!count){title?.remove();total?.remove();return}
+ if(!title){title=el('div','st-preview-title','Nákupný košík');box.prepend(title)}
+ if(!price){total?.remove();return}
+ if(!total){total=el('div','st-preview-total','<span>Spolu</span><b></b>');footer.prepend(total)}
+ const value=one('b',total);if(value.textContent!==price)value.textContent=price
+}
+const previewRoot=one('#cart-widget')?.parentElement;
+if(previewRoot){
+ const watchCart=new MutationObserver(syncPreview);
+ for(const root of [previewRoot,header])watchCart.observe(root,{childList:true,subtree:true,characterData:true});
+ syncPreview()
+}
 const signIn=one('a[data-testid="signin"]'),signUp=one('a[data-testid="signup"]');
 const profile=one('a[data-testid="customerCenter"],a.top-nav-button-account,a[href="/klient/"]');
 if(signIn||profile||one('button[data-testid="signin"]')){
