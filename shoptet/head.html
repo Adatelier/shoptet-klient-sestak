@@ -31,7 +31,7 @@
   const b=document.body;
   if(!b)return;
   watch.disconnect();
-  if(!b.matches('.template-11:not(.ordering-process)')||b.classList.contains('st-ready'))return;
+  if(!b.matches('.template-11')||b.classList.contains('st-ready'))return;
   b.classList.add('st-pre');
   try{for(const [key,cls] of [['rows','st-list'],['gross','st-gross']])if(localStorage.getItem('st1-'+key)==='true')b.classList.add(cls)}catch(e){}
   function reset(){
