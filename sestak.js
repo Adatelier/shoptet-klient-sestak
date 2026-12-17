@@ -159,7 +159,14 @@ function enhance(root){
  qty.lastChild.before(amount);form.prepend(qty)
  }
  });
- const list=one('#products.products-block');if(list&&!one('.st-view',list.parentNode)){const bar=el('div','st-controls','<b>Zobrazenie produktov</b>');bar.append(tools());list.before(bar)}
+ const list=one('#products.products-block');if(list&&!one('.st-view',list.parentNode)){const bar=el('div','st-controls','<b>Zobrazenie produktov</b>');bar.append(tools());list.before(bar);
+ const sort=one('#category-header .listSorting'),options=sort&&all('button.listSorting__control',sort);
+ if(options?.length){
+  const select=el('select','st-mobile-sort');select.setAttribute('aria-label','Radenie produktov');
+  options.forEach((b,i)=>select.add(new Option(b.textContent.trim(),String(i),false,b.classList.contains('listSorting__control--current'))));
+  select.onchange=()=>{const choice=options[select.selectedIndex];if(choice)choice.click()};
+  bar.prepend(select)
+ }}
  hearts();sync()
 }
 document.addEventListener('click',e=>{
