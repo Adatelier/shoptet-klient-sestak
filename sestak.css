@@ -557,7 +557,7 @@ body.st-ready .category-top .subcategories li{width:100%;margin:0;padding:0;max-
 body.st-ready .category-top .subcategories li:last-child:nth-child(odd){grid-column:1/-1}
 body.st-ready .category-top .subcategories li a{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#f6f7f9;border:1px solid #ebedf0;border-radius:10px;padding:8px 10px;min-height:44px;height:100%;color:var(--ink);width:100%}
 body.st-ready .category-top .subcategories li a .text{display:block;flex:1;padding:0;width:100%;height:auto;max-height:none;white-space:normal;overflow:visible;font:600 13px/1.26 'DM Sans',Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
-body.st-ready .category-top .subcategories li a:after{content:'›';position:static;transform:none;color:var(--st);font:600 21px/1 Arial}
+body.st-ready .category-top .subcategories li a:after{content:'›';position:static;transform:none;color:var(--st);font:600 21px/1 Arial;flex:0 0 9px;width:9px;min-width:0;height:auto;margin:0;padding:0;background:none}
 .st-ready .category-content-wrapper:has(>.st-controls .st-mobile-sort) #category-header .listSorting{display:none}
 .st-ready .category-content-wrapper #category-header{margin:0;padding:0;border:0;min-height:0}
 body.st-ready #filters-wrapper{margin:0;padding:0}
