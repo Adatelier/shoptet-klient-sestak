@@ -672,7 +672,7 @@ body.st-ready #formSearchForm button[type=submit]{height:40px;width:40px}
 #formSearchForm .search-whisperer-products li>a>.price{font-size:14px}
 .type-search .adtlr-search-result-head{margin:14px 0}
 }
-#footer #signature .st-credit img{display:inline-block;width:94px;height:auto;vertical-align:middle;margin-left:4px;filter:brightness(0) invert(1)}
+#footer #signature .st-credit img{display:inline-block;width:72px;height:auto;vertical-align:-2px;margin-left:2px;filter:brightness(0) invert(1)}
 @media(max-width:440px){#footer #signature .st-credit{display:block;margin:8px 0 0;padding:0;border:0}}
 
 @media(max-width:767px){
