@@ -610,3 +610,12 @@ body.st-ready #cart-widget:has(.cart-widget-product){width:450px;background:#fff
 #cart-widget .st-preview-total b{font-size:20px}
 }
 .st-preview-title,.st-preview-total{display:none}
+
+#footer .footer-bottom #signature{width:auto;flex:0 0 auto;max-width:100%}
+#footer #signature .st-credit{display:inline-block;white-space:nowrap;margin-left:12px;padding-left:12px;border-left:1px solid #565b63;line-height:1.25;color:#d4d7de}
+#footer #signature .st-credit a{font-weight:700;color:white}
+@media(max-width:900px){
+#footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#footer .footer-bottom :is(#signature,.copyright){width:100%;text-align:left}
+}
+@media(max-width:380px){#footer #signature .st-credit{display:block;margin:6px 0 0;padding:0;border:0}}

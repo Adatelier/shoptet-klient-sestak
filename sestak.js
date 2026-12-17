@@ -112,6 +112,10 @@ if(checkout){
  }
 }
 one('#header').after(nav);
+const signature=one('#footer #signature');
+if(signature&&!one('.st-credit',signature)){
+ signature.append(el('span','st-credit','Dizajn a vývoj <a href="https://adatelier.sk/" target="_blank" rel="noopener">Adatelier</a>'))
+}
 // Keep the preview in sync when Shoptet replaces the cart or header.
 function syncPreview(){
  const panel=one('#cart-widget'),price=one('[data-testid="headerCartPrice"]',header)?.textContent.trim();
