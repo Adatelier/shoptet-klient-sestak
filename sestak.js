@@ -161,12 +161,12 @@ function setupStoreSearch(input){
  const remember=()=>{const q=input.value.trim();if(q.length<2||q.length>90)return;try{sessionStorage.setItem(key,JSON.stringify([q,...terms().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,4)))}catch{}};
  const button=(label,cls,fn)=>{const b=el('button',cls);b.type='button';b.textContent=label;b.onclick=fn;return b};
  const go=q=>{input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));remember();form.requestSubmit()};
- const clear=button('×','sts-clear',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();start()});
+ const clear=button('×','adtlr-search-clear',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();start()});
  clear.setAttribute('aria-label','Vymazať hľadaný výraz');
- const quick=el('div','sts-quick'),live=el('span','sr-only');
+ const quick=el('div','adtlr-search-quick'),live=el('span','sr-only');
  live.setAttribute('role','status');quick.hidden=true;form.append(clear,quick,live);
  const examples=['Jogurt','Hranolky','Ryža','Olej'];
- function chips(target,items){const group=el('div','sts-chips');items.forEach(q=>group.append(button(q,'sts-chip',()=>go(q))));target.append(group)}
+ function chips(target,items){const group=el('div','adtlr-search-chips');items.forEach(q=>group.append(button(q,'adtlr-search-chip',()=>go(q))));target.append(group)}
  function start(){
   clear.hidden=!input.value;
   quick.hidden=!!input.value.trim()||document.activeElement!==input;
@@ -174,18 +174,18 @@ function setupStoreSearch(input){
   w.classList.remove('active');quick.replaceChildren();
   const recent=terms();
   if(recent.length){
-   const head=el('div','sts-label','Posledné hľadania');
-   head.append(button('Vymazať','sts-forget',()=>{try{sessionStorage.removeItem(key)}catch{}input.focus();start()}));
+   const head=el('div','adtlr-search-label','Posledné hľadania');
+   head.append(button('Vymazať','adtlr-search-forget',()=>{try{sessionStorage.removeItem(key)}catch{}input.focus();start()}));
    quick.append(head);chips(quick,recent)
   }
-  quick.append(el('div','sts-label','Skúste vyhľadať'));chips(quick,examples)
+  quick.append(el('div','adtlr-search-label','Skúste vyhľadať'));chips(quick,examples)
  }
  const close=()=>{quick.hidden=true;w.classList.remove('active');reset()};
- function reset(){one('.sts-on',form)?.classList.remove('sts-on');input.removeAttribute('aria-activedescendant')}
+ function reset(){one('.adtlr-search-on',form)?.classList.remove('adtlr-search-on');input.removeAttribute('aria-activedescendant')}
  function fit(){
   const r=form.getBoundingClientRect(),v=window.visualViewport;
-  form.style.setProperty('--sts-room',Math.max(128,(v?.height||innerHeight)+(v?.offsetTop||0)-r.bottom-18)+'px');
-  form.style.setProperty('--sts-width',Math.max(r.width,Math.min(560,innerWidth-r.left-12))+'px')
+  form.style.setProperty('--adtlr-search-room',Math.max(128,(v?.height||innerHeight)+(v?.offsetTop||0)-r.bottom-18)+'px');
+  form.style.setProperty('--adtlr-search-width',Math.max(r.width,Math.min(560,innerWidth-r.left-12))+'px')
  }
  input.setAttribute('enterkeyhint','search');input.setAttribute('aria-autocomplete','list');
  input.addEventListener('focus',()=>{fit();start()});input.addEventListener('click',start);
@@ -197,15 +197,15 @@ function setupStoreSearch(input){
  window.visualViewport?.addEventListener('resize',fit);window.addEventListener('resize',fit);
  input.addEventListener('keydown',e=>{
   if(e.isComposing)return;
-  const items=all('.search-whisperer.active a,.search-whisperer.active .sts-all,.sts-quick:not([hidden]) .sts-chip',form).filter(a=>a.getClientRects().length);
-  const i=items.findIndex(a=>a.classList.contains('sts-on'));
+  const items=all('.search-whisperer.active a,.search-whisperer.active .adtlr-search-all,.adtlr-search-quick:not([hidden]) .adtlr-search-chip',form).filter(a=>a.getClientRects().length);
+  const i=items.findIndex(a=>a.classList.contains('adtlr-search-on'));
   if(e.key==='Escape'){close();return}
   if(!items.length)return;
   if(e.key==='Enter'&&i>=0){e.preventDefault();e.stopImmediatePropagation();items[i].click();return}
   if(!['ArrowDown','ArrowUp'].includes(e.key))return;
   e.preventDefault();e.stopImmediatePropagation();reset();
   const n=e.key==='ArrowDown'?(i+1)%items.length:i<=0?items.length-1:i-1;
-  const next=items[n];next.classList.add('sts-on');next.id||='sts-item-'+n;input.setAttribute('aria-activedescendant',next.id);next.scrollIntoView({block:'nearest'})
+  const next=items[n];next.classList.add('adtlr-search-on');next.id||='adtlr-search-item-'+n;input.setAttribute('aria-activedescendant',next.id);next.scrollIntoView({block:'nearest'})
  },true);
  const update=()=>{
   reset();fit();w.scrollTop=0;
@@ -215,9 +215,9 @@ function setupStoreSearch(input){
    live.textContent=empty.textContent;return
   }
   if(!w.children.length)return;
-  if(rows.length&&!one('.whisperer-trigger,.sts-all',w)){
+  if(rows.length&&!one('.whisperer-trigger,.adtlr-search-all',w)){
    const tail=el('div','search-whisperer-documents text-center');
-   tail.append(button('Zobraziť výsledky','sts-all',()=>go(input.value.trim())));w.append(tail)
+   tail.append(button('Zobraziť výsledky','adtlr-search-all',()=>go(input.value.trim())));w.append(tail)
   }
   const q=input.value.trim();
   if(q.length>1)for(const name of all('.p-name',w)){
@@ -233,10 +233,10 @@ function setupStoreSearch(input){
  const heading=one('#content>h2'),found=one('#products-found');
  if(!heading||!found)return;
  const edit=()=>{if(!input.getClientRects().length)one('.responsive-tools [data-target="search"]')?.click();input.focus();input.select()};
- const bar=el('div','sts-result-head');heading.before(bar);bar.append(heading,button('Upraviť hľadanie','sts-edit',edit));
+ const bar=el('div','adtlr-search-result-head');heading.before(bar);bar.append(heading,button('Upraviť hľadanie','adtlr-search-edit',edit));
  if(!one('.products-block',found)&&one('.search-products-heading',found)){
-  found.classList.add('sts-empty');
-  found.append(el('p','','Skontrolujte kód produktu alebo skúste kratší názov bez gramáže.'),button('Hľadať znova','sts-retry',edit));chips(found,examples)
+  found.classList.add('adtlr-search-empty');
+  found.append(el('p','','Skontrolujte kód produktu alebo skúste kratší názov bez gramáže.'),button('Hľadať znova','adtlr-search-retry',edit));chips(found,examples)
  }
 }
 if(search){
