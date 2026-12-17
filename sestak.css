@@ -408,3 +408,6 @@ body.template-11.ordering-process{background:#f6f7f8;color:#191c22}
 .st-ready.type-index .welcome-wrapper .sestak-about-manufacturers{grid-template-columns:repeat(4,minmax(0,1fr))}
 .st-ready.type-index .welcome-wrapper .sestak-about-catering-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.ordering-process #header .navigation-buttons a.st-cart-link:before,.ordering-process #header .navigation-buttons a.st-cart-link:after{display:none!important;content:none!important}
+.st-ready.type-index .welcome-wrapper .sestak-about-experience{text-align:center}
+@media(min-width:768px){.st-ready.type-index .welcome-wrapper .sestak-about-experience{padding:12px 28px}}
