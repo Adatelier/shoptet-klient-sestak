@@ -185,7 +185,7 @@ function setupStoreSearch(input){
  function fit(){
   const r=form.getBoundingClientRect(),v=window.visualViewport;
   form.style.setProperty('--sts-room',Math.max(128,(v?.height||innerHeight)+(v?.offsetTop||0)-r.bottom-18)+'px');
-  form.style.setProperty('--sts-width',Math.min(560,innerWidth-r.left-12)+'px')
+  form.style.setProperty('--sts-width',Math.max(r.width,Math.min(560,innerWidth-r.left-12))+'px')
  }
  input.setAttribute('enterkeyhint','search');input.setAttribute('aria-autocomplete','list');
  input.addEventListener('focus',()=>{fit();start()});input.addEventListener('click',start);
@@ -197,7 +197,7 @@ function setupStoreSearch(input){
  window.visualViewport?.addEventListener('resize',fit);window.addEventListener('resize',fit);
  input.addEventListener('keydown',e=>{
   if(e.isComposing)return;
-  const items=all('.search-whisperer.active a,.sts-quick:not([hidden]) .sts-chip',form).filter(a=>a.getClientRects().length);
+  const items=all('.search-whisperer.active a,.search-whisperer.active .sts-all,.sts-quick:not([hidden]) .sts-chip',form).filter(a=>a.getClientRects().length);
   const i=items.findIndex(a=>a.classList.contains('sts-on'));
   if(e.key==='Escape'){close();return}
   if(!items.length)return;
@@ -215,7 +215,7 @@ function setupStoreSearch(input){
    live.textContent=empty.textContent;return
   }
   if(!w.children.length)return;
-  if(rows.length&&!one('.whisperer-trigger',w)){
+  if(rows.length&&!one('.whisperer-trigger,.sts-all',w)){
    const tail=el('div','search-whisperer-documents text-center');
    tail.append(button('Zobraziť výsledky','sts-all',()=>go(input.value.trim())));w.append(tail)
   }
@@ -239,7 +239,13 @@ function setupStoreSearch(input){
   found.append(el('p','','Skontrolujte kód produktu alebo skúste kratší názov bez gramáže.'),button('Hľadať znova','sts-retry',edit));chips(found,examples)
  }
 }
-if(search)setupStoreSearch(search);
+if(search){
+ const readySearch=()=>{if(!one('.search-whisperer',search.form))return false;setupStoreSearch(search);return true};
+ if(!readySearch()){
+  const initSearch=new MutationObserver(()=>{if(readySearch())initSearch.disconnect()});
+  initSearch.observe(search.form,{childList:true,subtree:true})
+ }
+}
 
 function signalDetail(){document.dispatchEvent(new Event('st:detail'))}
 function sync(){
