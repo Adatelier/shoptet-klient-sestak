@@ -682,3 +682,30 @@ body.st-ready #header .cart-count:before{width:20px;flex:none}
 body.st-ready #formSearchForm button[type=submit]{position:absolute;top:4px;right:4px}
 body.st-ready #formSearchForm input[type=search]{width:100%!important;flex:1 1 100%;margin-right:0}
 }
+
+/* Shoptet listing navigation */
+body.st-ready .listingControls{gap:18px 12px;margin:26px 0 34px;align-items:center}
+body.st-ready .listingControls .pagination__list{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:0;padding:0}
+body.st-ready .listingControls .pagination__list li{width:auto;height:auto;margin:0;padding:0}
+body.st-ready .listingControls :is(.loadMore__button,.goToTop__button,.pagination__link,.pagination__currentPage){
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:44px;width:auto;height:44px;padding:0 10px;margin:0;
+ border:1px solid #dfe1e5;border-radius:11px;background:#fff;color:var(--ink);box-shadow:none;
+ font:700 15px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;
+ transition:background-color .15s,border-color .15s,color .15s
+}
+body.st-ready .listingControls .goToTop__button{padding:0 17px}
+body.st-ready .listingControls :is(.goToTop__button,.pagination__link):before{margin:0;color:var(--st);font-size:13px;line-height:1}
+body.st-ready .listingControls :is(.pagination__currentPage,.loadMore__button){background:var(--st);border-color:var(--st);color:white}
+body.st-ready .listingControls .loadMore__button{height:48px;min-width:min(240px,100%);padding:0 24px;font-size:16px}
+body.st-ready .listingControls .loadMore__button:not(.loading):before{content:'+';font:500 22px/1 'DM Sans',Arial,sans-serif;margin:0}
+body.st-ready .listingControls :is(.goToTop__button,.pagination__link):hover{background:#fff1f3;border-color:#f1acb6;color:var(--st)}
+body.st-ready .listingControls .loadMore__button:hover{background:#b21229;border-color:#b21229}
+body.st-ready .listingControls :is(a,button):focus-visible{outline:3px solid #3475cd;outline-offset:3px}
+body.st-ready .listingControls .itemsTotal{font:500 14px/1.4 'DM Sans',Arial,sans-serif;color:#606672}
+body.st-ready .listingControls .itemsTotal strong{color:var(--ink)}
+@media(max-width:767px){
+ body.st-ready .listingControls{gap:14px;margin:20px 0 26px}
+ body.st-ready .listingControls .loadMore__button{width:100%}
+ body.st-ready .listingControls .pagination__list{gap:6px}
+ body.st-ready .listingControls .goToTop__button{min-width:116px}
+}
