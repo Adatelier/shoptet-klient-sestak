@@ -709,3 +709,16 @@ body.st-ready .listingControls .itemsTotal strong{color:var(--ink)}
  body.st-ready .listingControls .pagination__list{gap:6px}
  body.st-ready .listingControls .goToTop__button{min-width:116px}
 }
+
+/* Podkategórie zdieľajú karty s megamenu. */
+.category-top ul.st-category-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));list-style:none;padding:0;margin:0 0 22px}
+.st-category-tiles>li{margin:0;padding:0;min-width:0}
+.st-category-tiles .st-cat-label{min-width:0;overflow-wrap:anywhere}
+@media(max-width:767px){
+ .category-top ul.st-category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+ .st-category-tiles>li:last-child:nth-child(odd){grid-column:1/-1}
+ .st-ready .st-category-tiles .st-subitem{min-height:62px;padding:8px;gap:7px;font-size:13px}
+ .st-ready .st-category-tiles .st-subicon,.st-ready .st-category-tiles .st-subitem img{width:32px;height:34px}
+ .st-category-tiles .st-subicon svg{width:18px;height:18px}
+}
+@media(max-width:359px){.category-top ul.st-category-tiles{grid-template-columns:1fr}}
