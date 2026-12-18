@@ -254,14 +254,71 @@ function sync(){
  body.classList.toggle('st-gross',gross);body.classList.toggle('st-list',rows);
  for(const [k,v] of Object.entries({gross,net:!gross,rows,grid:!rows}))all('[data-st="'+k+'"]').forEach(b=>b.setAttribute('aria-pressed',String(v)));
 }
-function favorites(){
- const box=el('div','st-favs');
- for(let [path,name] of Object.entries(favs)){
- if(!/^\/[a-z0-9_-]+\/$/i.test(path))continue;
- let row=el('div','st-line'),a=el('a','');a.href=path;a.textContent=name;row.append(a,el('span','',btn('remove',icon('x'),'Odstrániť')));box.append(row)
+function favoriteBuy(source,name){
+ const field=one('input[name=amount]',source);
+ if(!field||field.disabled||field.readOnly||!one('.add-to-cart-button:not(:disabled)',source)||
+    one('select[name^=parameter],.variant-list,.variant-parameters input,.variant-fields,[required]:not([name=amount])',source))return;
+ const form=el('form','pr-action csrf-enabled st-fav-buy');
+ form.method='post';form.action='/action/Cart/addCartItem/';
+ for(const key of ['language','priceId','productId']){
+  const input=one('input[name="'+key+'"]',source);
+  if(!input?.value||(key!=='language'&&!/^[1-9]\d*$/.test(input.value)))return;
+  const copy=el('input','');copy.type='hidden';copy.name=key;copy.value=input.value;form.append(copy)
  }
- if(!box.children.length)box.textContent='Produkty si sem uložíte srdiečkom na karte. Zoznam zostane v tomto prehliadači.';
- show('Obľúbené produkty',box)
+ const qty=el('div','st-qty',btn('minus',icon('minus'),'Ubrať')+btn('plus',icon('plus'),'Pridať'));
+ const amount=el('input','');amount.type='number';amount.name='amount';amount.required=true;
+ amount.min=Number(field.min)>0?field.min:field.defaultValue||'1';
+ amount.step=Number(field.step)>0?field.step:'1';amount.max=field.max;
+ amount.value=field.defaultValue||amount.min;
+ amount.inputMode=Number.isInteger(+amount.step)?'numeric':'decimal';
+ amount.setAttribute('aria-label','Množstvo – '+name);amount.onfocus=()=>amount.select();
+ qty.lastChild.before(amount);
+ const add=el('button','btn btn-cart add-to-cart-button',icon('shopping-cart')+'Do košíka');
+ add.type='submit';add.setAttribute('aria-label','Do košíka – '+name);
+ form.append(qty,add);
+ form.addEventListener('submit',e=>{
+  if(!amount.checkValidity()||!(+amount.value>0)){e.preventDefault();e.stopPropagation();return}
+  dlg.close()
+ });
+ return form
+}
+function favorites(){
+ const box=el('div','st-favs'),queue=[];
+ for(const [path,name] of Object.entries(favs)){
+  if(!/^\/[a-z0-9_-]+\/$/i.test(path))continue;
+  const row=el('div','st-line'),a=el('a',''),slot=el('div','st-fav-actions');
+  a.href=path;a.textContent=name;slot.textContent='Načítavam…';
+  row.append(a,el('span','',btn('remove',icon('x'),'Odstrániť')),slot);box.append(row);
+  queue.push({path,name,slot})
+ }
+ if(!queue.length)box.textContent='Produkty si sem uložíte srdiečkom na karte. Zoznam zostane v tomto prehliadači.';
+ show('Obľúbené produkty',box);
+ if(!queue.length)return;
+ if(!one('#st-fav-style')){
+  const style=el('style','');style.id='st-fav-style';
+  style.textContent='.st-modal .st-favs .st-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.st-favs .st-line>a{overflow-wrap:anywhere}.st-fav-actions{grid-column:1/-1;font-size:14px}.st-fav-buy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}.st-fav-buy .st-qty input{margin:0}.st-ready .st-fav-buy .st-qty button[data-st]{background:transparent;width:34px}.st-ready .st-fav-buy button.btn-cart{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--st);color:white;border:none;border-radius:10px;height:42px;padding:0 6px;font-size:14px;font-weight:700;text-transform:none}.st-fav-buy .btn-cart:before{display:none}.st-fav-buy .btn-cart:hover{filter:brightness(.88)}@media(max-width:370px){.st-fav-buy{grid-template-columns:1fr}}';
+  document.head.append(style)
+ }
+ const controller=new AbortController();
+ dlg.addEventListener('close',()=>controller.abort(),{once:true});
+ async function load(){
+  while(queue.length&&box.isConnected&&!controller.signal.aborted){
+   const {path,name,slot}=queue.shift();
+   if(!slot.isConnected)continue;
+   try{
+    let doc=document;
+    if(path!==location.pathname){
+     const res=await fetch(path,{signal:controller.signal,mode:'same-origin'});
+     if(!res.ok||new URL(res.url).pathname!==path)throw Error();
+     doc=new DOMParser().parseFromString(await res.text(),'text/html')
+    }
+    const source=one('#product-detail-form',doc),form=source&&favoriteBuy(source,name);
+    if(form)slot.replaceChildren(form);
+    else slot.textContent='Možnosti nákupu nájdete na detaile produktu.'
+   }catch{slot.textContent='Nákup sa nepodarilo načítať. Otvorte detail produktu.'}
+  }
+ }
+ for(let i=0;i<3;i++)load()
 }
 function hearts(){signalDetail();all('.st-heart button').forEach(b=>b.setAttribute('aria-pressed',String(!!favs[b.closest('.p').querySelector('a.name').pathname])))}
 function tools(){
@@ -301,7 +358,7 @@ document.addEventListener('click',e=>{
  case 'net':case 'gross':gross=key==='gross';write('gross',gross);sync();break;
  case 'rows':case 'grid':rows=key==='rows';write('rows',rows);sync();break;
  case 'minus':case 'plus':{let input=one('input',b.parentNode);if(key==='plus')input.stepUp();else input.stepDown();input.dispatchEvent(new Event('change',{bubbles:true}));break}
- case 'remove':delete favs[one('a',b.closest('.st-line')).pathname];write('favorites',favs);hearts();favorites();break;
+ case 'remove':{const row=b.closest('.st-line');delete favs[one('a',row).pathname];write('favorites',favs);hearts();row.remove();if(!one('.st-favs .st-line',dlg))favorites();break}
  case 'heart':{let a=one('a.name',b.closest('.p'));if(favs[a.pathname])delete favs[a.pathname];else favs[a.pathname]=a.textContent.trim();write('favorites',favs);hearts();break}
  }
 });
