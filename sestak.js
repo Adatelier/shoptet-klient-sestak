@@ -27,15 +27,38 @@ const fly=el('section','st-fly');
 fly.id='st-fly';fly.hidden=true;body.append(fly);
 let active=null,closing,switching;
 const linkTo=(a,cls)=>{let l=el('a',cls);l.href=a.href;l.textContent=a.textContent.trim();return l};
+function subVisual(l,pic){
+ const url=pic?.dataset.src||pic?.src;
+ if(url&&!/folder\.svg|missing|placeholder/i.test(url)){const im=new Image();im.src=url;im.alt='';l.prepend(im)}
+ else l.prepend(el('span','st-subicon',icon(subIcons[l.pathname.split('/')[1].split('-')[0]]||'package')));
+}
+function categoryTiles(root){
+ for(const list of all('.category-top ul.subcategories',root)){
+  const links=all(':scope > li > a',list);
+  if(!links.length)continue;
+  const parent=byPath.get(location.pathname);
+  const pictures=new Map();
+  if(parent)for(const li of all(':scope > .menu-level-2 > li',parent.parentElement)){
+   const child=one(':scope > div > a:not(.menu-image),:scope > a:not(.menu-image)',li);
+   if(child)pictures.set(child.pathname,one('.menu-image img',li))
+  }
+  for(const a of links){
+   const pic=pictures.has(a.pathname)?pictures.get(a.pathname):one('.image img',a);
+   const name=el('span','st-cat-label');name.textContent=(one('.text',a)||a).textContent.trim();
+   a.replaceChildren(name);a.classList.add('st-subitem');subVisual(a,pic);
+   a.parentElement.className='st-subgroup'
+  }
+  list.classList.remove('subcategories','with-image');list.classList.add('st-subgrid','st-category-tiles')
+ }
+}
 function submenu(a){
  const content=el('div','st-subcontent'),head=el('div','st-subhead'),title=linkTo(a,'st-subtitle'),more=linkTo(a,'st-suball');
  more.textContent='Zobraziť všetko';more.append(el('span','',icon('arrow-right')));head.append(title,more);
  const grid=el('div','st-subgrid');
  for(const li of all(':scope > .menu-level-2 > li',a.parentElement)){
  const child=one(':scope > div > a:not(.menu-image),:scope > a:not(.menu-image)',li);if(!child)continue;
- const group=el('div','st-subgroup'),l=linkTo(child,'st-subitem'),pic=one('.menu-image img',li),url=pic?.dataset.src||pic?.src;
- if(url&&!/folder\.svg|missing|placeholder/i.test(url)){const im=new Image();im.src=url;im.alt='';l.prepend(im)}
- else l.prepend(el('span','st-subicon',icon(subIcons[l.pathname.split('/')[1].split('-')[0]]||'package')));
+ const group=el('div','st-subgroup'),l=linkTo(child,'st-subitem');
+ subVisual(l,one('.menu-image img',li));
  group.append(l);
  for(const deep of all('.menu-level-3 a',li))group.append(linkTo(deep,'st-deep'));
  grid.append(group)
@@ -326,6 +349,7 @@ function tools(){
 }
 const code=p=>one('.p-code',p)?.textContent.trim().split(/\s+/).pop();
 function enhance(root){
+ categoryTiles(root);
  all('.products-block .p:not(.st-card)',root).forEach(p=>{
  const a=one('a.name',p),form=one('.p-tools form.pr-action',p);if(!a)return;
  p.classList.add('st-card');p.append(el('div','st-heart',btn('heart',icon('heart'),'Obľúbený produkt')));
@@ -655,5 +679,5 @@ if(body.classList.contains("type-detail"))setupDetail();
 enhance(document);
 let pending;
 const content=one('#content');
-if(content)new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.product,.products-block')||one('.products-block,.product',n))))){clearTimeout(pending);pending=setTimeout(()=>enhance(content),70)}}).observe(content,{subtree:true,childList:true});
+if(content)new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.product,.products-block,ul.subcategories')||one('.products-block,.product,ul.subcategories',n))))){clearTimeout(pending);pending=setTimeout(()=>enhance(content),70)}}).observe(content,{subtree:true,childList:true});
 })();
