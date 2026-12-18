@@ -438,3 +438,97 @@ let pending;
 const content=one('#content');
 if(content)new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.product,.products-block')||one('.products-block,.product',n))))){clearTimeout(pending);pending=setTimeout(()=>enhance(content),70)}}).observe(content,{subtree:true,childList:true});
 })();
+
+// Preferred delivery day for Šesták own transport
+;(()=>{
+ const key='adtlr.sestak.delivery.v1', q=s=>document.querySelector(s);
+ const save=value=>{try{if(value) sessionStorage.setItem(key,value);else sessionStorage.removeItem(key);return true}catch{return false}};
+ if(document.body.matches('.id--18.ordering-process,.in-dekujeme,.in-dakujeme,.in-objednavka-odoslana')||q('.order-complete,.cart-empty')){save('');return}
+ if(!document.body.matches('.in-krok-1,.in-krok-2'))return;
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bratislava'}).format(new Date());
+ const date=s=>new Date(s+'T12:00:00Z'), iso=d=>d.toISOString().slice(0,10);
+ const fmt=(s,options)=>date(s).toLocaleDateString('sk-SK',{timeZone:'UTC',...options});
+ const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bratislava'});
+ const available=s=>s>clock.format(new Date());
+ let chosen='';
+ function read(){
+   try{chosen=sessionStorage.getItem(key)||''}catch{chosen=''}
+   if(chosen&&(!/^\d{4}-\d\d-\d\d$/.test(chosen)||!isFinite(date(chosen))||iso(date(chosen))!==chosen||!available(chosen)))chosen='';
+ }
+ read();
+ if(document.body.matches('.in-krok-2')){
+   function sync(){
+     read();
+     const note=q('textarea#remark'), toggle=q('#add-note');
+     if(!note)return;
+     const line=chosen?'Požadovaný deň doručenia: '+chosen.split('-').reverse().join('.'):'';
+     const rest=note.value.split('\n').filter(t=>!/^Požadovaný deň doručenia: \d\d\.\d\d\.\d{4}$/.test(t)).join('\n');
+     const value=[line,rest].filter(Boolean).join('\n');
+     if(line&&toggle&&!toggle.checked)toggle.click();
+     if(note.value===value)return;
+     note.value=value;
+     for(const name of ['input','change'])note.dispatchEvent(new Event(name,{bubbles:true}));
+   }
+   sync();window.addEventListener('pageshow',sync);
+   document.addEventListener('submit',e=>{if(e.target===q('#remark')?.form)sync()},true);
+   return;
+ }
+ const style=document.createElement('style');
+ style.textContent=`
+ .adtlr-date{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:24px;padding:20px 0 0;margin-top:12px;border-top:1px solid #e4e6e9;text-align:left;color:#191c22}
+ .adtlr-date header,.adtlr-date section{display:flex;align-items:center;justify-content:space-between}
+ .adtlr-date section{align-items:flex-start;justify-content:center;flex-direction:column;background:#f6f7f8;border-radius:12px;padding:20px;gap:8px;font-size:14px;line-height:1.45}
+ .adtlr-date strong{font-size:16px;font-weight:700;color:#191c22}
+ .adtlr-date header strong:first-letter,.adtlr-date output:first-letter{text-transform:uppercase}
+ .adtlr-date output{display:block;color:#575e69;font:inherit;padding:0}
+ .adtlr-date .adtlr-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+ .adtlr-grid span{font-size:12px;color:#666c76;padding:8px 0;font-weight:600}
+ .adtlr-date button{font-family:inherit;font-size:14px;font-weight:600;padding:0;border:0;height:36px;border-radius:8px;background:#f5f6f8;color:#191c22;cursor:pointer}
+ .adtlr-date header button{width:36px;font-size:22px}
+ .adtlr-date button:disabled{background:transparent;color:#a6abb2;cursor:default}
+ .adtlr-date button:enabled:hover{background:#ffedef;color:#bd1027}
+ .adtlr-date button[aria-pressed=true]{background:#d71931;color:white}
+ .adtlr-date button:focus-visible{outline:2px solid #191c22}
+ .adtlr-date section button{height:auto;text-decoration:underline;color:#b61125;background:none}
+ @media(max-width:767px){.adtlr-date{grid-template-columns:1fr;gap:12px}.adtlr-date section{padding:14px}.adtlr-date button{height:39px}}
+ `;
+ document.head.append(style);
+ const box=document.createElement('div');box.className='adtlr-date';
+ const first=s=>s.slice(0,7)+'-01';
+ function initial(){const d=date(today());d.setUTCDate(d.getUTCDate()+1);return first(chosen||iso(d))}
+ let month=initial();
+ function render(){
+   const d=date(month), start=(d.getUTCDay()+6)%7;
+   let days=['Po','Ut','St','Št','Pi','So','Ne'].map(x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(start);
+   for(;first(iso(d))===month;d.setUTCDate(d.getUTCDate()+1)){
+     const s=iso(d);
+     days+='<button type="button" data-day="'+s+'" aria-label="'+fmt(s,{dateStyle:'full'})+'" aria-pressed="'+(s===chosen)+'" '+(available(s)?'':'disabled')+'>'+d.getUTCDate()+'</button>';
+   }
+   box.innerHTML=`<div><header><button type="button" aria-label="Predchádzajúci mesiac" data-step="-1" ${month<=first(today())?'disabled':''}>‹</button><strong aria-live="polite">${fmt(month,{month:'long',year:'numeric'})}</strong><button type="button" aria-label="Ďalší mesiac" data-step="1">›</button></header><div class="adtlr-grid">${days}</div></div>
+   <section><strong>Požadovaný deň doručenia</strong><output aria-live="polite">${chosen?fmt(chosen,{dateStyle:'full'}):'Vyberte si dátum v kalendári.'}</output><span>Termín závisí od rozvozu do vašej obce.</span>${chosen?'<button type="button" data-day="">Zrušiť výber</button>':''}</section>`;
+ }
+ box.onclick=e=>{
+   const b=e.target.closest('button');if(!b||b.disabled)return;
+   if(b.dataset.step){
+     const d=date(month);d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.step));month=iso(d);
+   }else{
+     const s=b.dataset.day;
+     if(s&&!available(s)){render();return}
+     if(!save(s)){box.querySelector('output').textContent='Dátum sa nepodarilo uložiť. Uveďte ho v poznámke.';return}
+     chosen=s;
+   }
+   render();
+   const target=box.querySelector(b.dataset.step?'[data-step="'+b.dataset.step+'"]:enabled':'[data-day="'+chosen+'"]:not([data-day=""])')||box.querySelector('.adtlr-grid button:enabled,header button[data-step="1"]');
+   target?.focus({preventScroll:true});
+ };
+ function mount(){
+   const shipping=q('input[name="shippingId"]:checked'), parent=q('.co-delivery-method');
+   if(!parent||!shipping){box.remove();return}
+   if(shipping.value!=='81'){box.remove();chosen='';save('');return}
+   if(box.parentNode!==parent){render();parent.append(box)}
+ }
+ mount();
+ document.addEventListener('change',e=>{if(e.target.name==='shippingId')mount()});
+ window.addEventListener('pageshow',()=>{read();month=initial();render();mount()});
+ new MutationObserver(mount).observe(q('main')||document.body,{childList:true,subtree:true});
+})();
